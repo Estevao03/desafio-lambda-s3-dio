@@ -1,0 +1,32 @@
+Desafio: Automação com AWS Lambda e S3
+
+Este repositório documenta a compreensão técnica sobre a implementação de arquiteturas orientadas a eventos utilizando AWS Lambda e Amazon S3, como parte do desafio prático da DIO.
+
+Objetivo do Desafio
+O objetivo principal é consolidar conhecimentos em computação *serverless* (sem servidor), aprendendo como automatizar tarefas utilizando o ecossistema da AWS, documentando o processo e compartilhando o conhecimento através do GitHub.
+
+Arquitetura de Referência
+O cenário baseia-se na execução de uma função Lambda sempre que um novo objeto (arquivo) é armazenado em um bucket S3.
+
+
+Conceitos Principais
+* **Amazon S3 (Simple Storage Service):** Utilizado como o repositório de objetos. O S3 possui uma funcionalidade nativa de eventos que notifica outros serviços.
+* **AWS Lambda:** O serviço de computação onde o código reside. Ele é "reativo", ou seja, só consome recursos quando é acionado pelo evento do S3.
+* **Event-Driven Architecture (Arquitetura Orientada a Eventos):** Modelo onde o fluxo de dados não é contínuo, mas disparado por ações específicas, tornando o processo mais eficiente e econômico.
+* **Permissões (IAM):** Essencial para configurar a "Role" de execução da Lambda, garantindo que ela tenha permissão de leitura nos objetos do bucket S3.
+
+Fluxo de Trabalho (Teórico)
+Para implementar este cenário, a sequência lógica de configuração seria:
+
+1. **Configuração do S3:** Criação do bucket que servirá como gatilho.
+2. **Desenvolvimento da Lambda:** Definição da função (runtime como Python ou Node.js) que processará o arquivo.
+3. **Configuração do Trigger:** No S3, adicionar uma notificação apontando para a ARN da função Lambda.
+4. **IAM Role:** Criar a política de permissão para que o serviço Lambda possa acessar o S3.
+5. **Monitoramento:** Utilizar o Amazon CloudWatch para verificar os logs de execução da função após o upload de um arquivo.
+
+Recursos de Apoio
+* [Documentação da AWS - S3 Event Notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html)
+* [Guia de Markdown do GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+
+---
+*Documentação criada como parte da formação da DIO.*
